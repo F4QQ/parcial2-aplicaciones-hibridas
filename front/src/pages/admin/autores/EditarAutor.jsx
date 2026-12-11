@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
-import { useApiAutores } from "../../services/autores.service"
-import { notificarError, notificarOk } from "../../utils/notificar"
-import AutorForm from "../../components/autores/AutorForm"
-import Loading from "../../components/Loading"
-import MensajeError from "../../components/MensajeError"
+import { useApiAutores } from "../../../services/autores.service"
+import { notificarError, notificarOk } from "../../../utils/notificar"
+import AutorForm from "../../../components/autores/AutorForm"
+import Loading from "../../../components/Loading"
+import MensajeError from "../../../components/MensajeError"
 
 export default function EditarAutor() {
     const navigate = useNavigate()
@@ -27,7 +27,7 @@ export default function EditarAutor() {
         try {
             await updateAutor(id, datos)
             notificarOk("Autor actualizado")
-            navigate("/autores/" + id)
+            navigate("/admin/autores")
         } catch (error) {
             notificarError("No se pudo guardar el autor", error)
         }
@@ -45,7 +45,7 @@ export default function EditarAutor() {
 
     return (
         <div className="mx-auto" style={{ maxWidth: "760px" }} >
-            <h1 className="h2 mb-3" >Editar autor</h1>
+            <h2 className="h4 mb-3" >Editar autor</h2>
             <AutorForm valoresIniciales={valoresIniciales} onSubmit={onSubmit} textoBoton="Guardar cambios" />
         </div>
     )

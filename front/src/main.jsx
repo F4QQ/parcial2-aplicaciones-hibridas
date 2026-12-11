@@ -6,7 +6,8 @@ import { createBrowserRouter } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import { SessionProvider } from "./context/session.context"
 import Layout from "./components/Layout"
-import ProtectedRoute from "./components/ProtectedRoute"
+import AdminLayout from "./components/admin/AdminLayout"
+import PrivateRoute from "./components/PrivateRoute"
 import Loading from "./components/Loading"
 
 const Home = lazy(() => import("./pages/Home"))
@@ -16,24 +17,24 @@ const Register = lazy(() => import("./pages/auth/Register"))
 const Logout = lazy(() => import("./pages/auth/Logout"))
 const Libros = lazy(() => import("./pages/libros/Libros"))
 const DetalleLibro = lazy(() => import("./pages/libros/DetalleLibro"))
-const NuevoLibro = lazy(() => import("./pages/libros/NuevoLibro"))
-const EditarLibro = lazy(() => import("./pages/libros/EditarLibro"))
-const EliminarLibro = lazy(() => import("./pages/libros/EliminarLibro"))
 const Autores = lazy(() => import("./pages/autores/Autores"))
 const DetalleAutor = lazy(() => import("./pages/autores/DetalleAutor"))
-const NuevoAutor = lazy(() => import("./pages/autores/NuevoAutor"))
-const EditarAutor = lazy(() => import("./pages/autores/EditarAutor"))
-const EliminarAutor = lazy(() => import("./pages/autores/EliminarAutor"))
-const Usuarios = lazy(() => import("./pages/usuarios/Usuarios"))
 
-const TODOS = ["user", "admin"]
+const Panel = lazy(() => import("./pages/admin/Panel"))
+const AdminLibros = lazy(() => import("./pages/admin/libros/AdminLibros"))
+const NuevoLibro = lazy(() => import("./pages/admin/libros/NuevoLibro"))
+const EditarLibro = lazy(() => import("./pages/admin/libros/EditarLibro"))
+const EliminarLibro = lazy(() => import("./pages/admin/libros/EliminarLibro"))
+const AdminAutores = lazy(() => import("./pages/admin/autores/AdminAutores"))
+const NuevoAutor = lazy(() => import("./pages/admin/autores/NuevoAutor"))
+const EditarAutor = lazy(() => import("./pages/admin/autores/EditarAutor"))
+const EliminarAutor = lazy(() => import("./pages/admin/autores/EliminarAutor"))
+const Usuarios = lazy(() => import("./pages/admin/usuarios/Usuarios"))
+
 const ADMIN = ["admin"]
 
-function pagina(Componente, roles) {
-    const elemento = roles
-        ? <ProtectedRoute rol={roles} element={<Componente />} />
-        : <Componente />
-    return <Suspense fallback={<Loading />} >{elemento}</Suspense>
+function pagina(Componente) {
+    return <Suspense fallback={<Loading />} ><Componente /></Suspense>
 }
 
 const router = createBrowserRouter([
@@ -46,19 +47,27 @@ const router = createBrowserRouter([
       { path: "/register", element: pagina(Register) },
       { path: "/logout", element: pagina(Logout) },
 
-      { path: "/libros", element: pagina(Libros, TODOS) },
-      { path: "/libros/nuevo", element: pagina(NuevoLibro, ADMIN) },
-      { path: "/libros/:id", element: pagina(DetalleLibro, TODOS) },
-      { path: "/libros/:id/editar", element: pagina(EditarLibro, ADMIN) },
-      { path: "/libros/:id/eliminar", element: pagina(EliminarLibro, ADMIN) },
+      { path: "/libros", element: pagina(Libros) },
+      { path: "/libros/:id", element: pagina(DetalleLibro) },
+      { path: "/autores", element: pagina(Autores) },
+      { path: "/autores/:id", element: pagina(DetalleAutor) },
 
-      { path: "/autores", element: pagina(Autores, TODOS) },
-      { path: "/autores/nuevo", element: pagina(NuevoAutor, ADMIN) },
-      { path: "/autores/:id", element: pagina(DetalleAutor, TODOS) },
-      { path: "/autores/:id/editar", element: pagina(EditarAutor, ADMIN) },
-      { path: "/autores/:id/eliminar", element: pagina(EliminarAutor, ADMIN) },
-
-      { path: "/usuarios", element: pagina(Usuarios, ADMIN) },
+      {
+        path: "/admin",
+        element: <PrivateRoute rol={ADMIN} element={<AdminLayout />} />,
+        children: [
+          { path: "/admin", element: pagina(Panel) },
+          { path: "/admin/libros", element: pagina(AdminLibros) },
+          { path: "/admin/libros/nuevo", element: pagina(NuevoLibro) },
+          { path: "/admin/libros/:id/editar", element: pagina(EditarLibro) },
+          { path: "/admin/libros/:id/eliminar", element: pagina(EliminarLibro) },
+          { path: "/admin/autores", element: pagina(AdminAutores) },
+          { path: "/admin/autores/nuevo", element: pagina(NuevoAutor) },
+          { path: "/admin/autores/:id/editar", element: pagina(EditarAutor) },
+          { path: "/admin/autores/:id/eliminar", element: pagina(EliminarAutor) },
+          { path: "/admin/usuarios", element: pagina(Usuarios) }
+        ]
+      },
 
       { path: "*", element: pagina(NotFound) }
     ]

@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router"
 import { useApiAutores } from "../../services/autores.service"
-import { useIsAdmin } from "../../context/session.context"
 import AutorItem from "../../components/autores/AutorItem"
 import Loading from "../../components/Loading"
 import MensajeError from "../../components/MensajeError"
@@ -11,7 +9,6 @@ export default function Autores() {
     const [estado, setEstado] = useState("LOADING")
 
     const { getAutores } = useApiAutores()
-    const isAdmin = useIsAdmin()
 
     useEffect(() => {
         getAutores()
@@ -38,7 +35,7 @@ export default function Autores() {
                     </tr>
                 </thead>
                 <tbody>
-                    {autores.map(autor => <AutorItem key={autor._id} autor={autor} isAdmin={isAdmin} />)}
+                    {autores.map(autor => <AutorItem key={autor._id} autor={autor} />)}
                 </tbody>
             </table>
         </div>
@@ -48,7 +45,6 @@ export default function Autores() {
         <div>
             <div className="d-flex justify-content-between align-items-center mb-3" >
                 <h1 className="h2 m-0" >Autores</h1>
-                {isAdmin && <Link className="btn btn-primary" to="/autores/nuevo" >+ Nuevo autor</Link>}
             </div>
             {contenido}
         </div>

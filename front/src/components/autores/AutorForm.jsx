@@ -34,7 +34,7 @@ export default function AutorForm({ valoresIniciales, onSubmit, textoBoton = "Gu
                 <button className="btn btn-primary" type="submit" disabled={isSubmitting} >
                     {isSubmitting ? "Guardando..." : textoBoton}
                 </button>
-                <Link className="btn btn-outline-secondary" to="/autores" >Cancelar</Link>
+                <Link className="btn btn-outline-secondary" to="/admin/autores" >Cancelar</Link>
             </div>
         </form>
     )

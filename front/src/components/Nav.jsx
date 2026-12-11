@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router"
+import { Link } from "react-router"
 import { useIsAdmin, useUsuario } from "../context/session.context"
 
 export default function Nav() {
@@ -15,18 +15,16 @@ export default function Nav() {
                 <div className="collapse navbar-collapse" id="navbarNav">
                     <ul className="navbar-nav me-auto">
                         <li className="nav-item">
-                            <NavLink className="nav-link" to="/" end>Inicio</NavLink>
+                            <Link className="nav-link" to="/">Inicio</Link>
                         </li>
-                        {usuario?.token && <>
-                            <li className="nav-item">
-                                <NavLink className="nav-link" to="/libros">Libros</NavLink>
-                            </li>
-                            <li className="nav-item">
-                                <NavLink className="nav-link" to="/autores">Autores</NavLink>
-                            </li>
-                        </>}
+                        <li className="nav-item">
+                            <Link className="nav-link" to="/libros">Libros</Link>
+                        </li>
+                        <li className="nav-item">
+                            <Link className="nav-link" to="/autores">Autores</Link>
+                        </li>
                         {isAdmin && <li className="nav-item">
-                            <NavLink className="nav-link" to="/usuarios">Usuarios</NavLink>
+                            <Link className="nav-link text-warning" to="/admin">Administración</Link>
                         </li>}
                     </ul>
                     <ul className="navbar-nav">
@@ -38,15 +36,15 @@ export default function Nav() {
                                     </span>
                                 </li>
                                 <li className="nav-item">
-                                    <NavLink className="nav-link" to="/logout">Salir</NavLink>
+                                    <Link className="nav-link" to="/logout">Salir</Link>
                                 </li>
                             </>
                             : <>
                                 <li className="nav-item">
-                                    <NavLink className="nav-link" to="/login">Ingresar</NavLink>
+                                    <Link className="nav-link" to="/login">Ingresar</Link>
                                 </li>
                                 <li className="nav-item">
-                                    <NavLink className="nav-link" to="/register">Registrarse</NavLink>
+                                    <Link className="nav-link" to="/register">Registrarse</Link>
                                 </li>
                             </>
                         }

@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Link, Navigate, useNavigate } from "react-router"
 import { loginSchema } from "../../schemas/usuario"
 import { useApiAuth } from "../../services/auth.service"
-import { useLogin, useUsuario } from "../../context/session.context"
+import { useIsAdmin, useLogin, useUsuario } from "../../context/session.context"
 import { notificarError } from "../../utils/notificar"
 import FormField from "../../components/FormField"
 
@@ -12,6 +12,7 @@ export default function Login() {
     const usuario = useUsuario()
     const { login } = useApiAuth()
     const loginSession = useLogin()
+    const isAdmin = useIsAdmin()
 
     const {
         register,
@@ -19,13 +20,14 @@ export default function Login() {
         formState: { errors, isSubmitting }
     } = useForm({ resolver: zodResolver(loginSchema) })
 
-    if (usuario?.token) return <Navigate to="/libros" />
+    if (usuario?.token) return <Navigate to={isAdmin ? "/admin" : "/libros"} />
 
     const onSubmit = async (datos) => {
         try {
             const usuario = await login(datos)
+            const destino = usuario.rol == "admin" ? "/admin" : "/libros"
             loginSession(usuario)
-            navigate("/libros")
+            navigate(destino)
         } catch (error) {
             notificarError("Usuario/Contraseña incorrecto", error)
         }

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
-import { useApiLibros } from "../../services/libros.service"
-import { useApiAutores } from "../../services/autores.service"
-import { notificarError, notificarOk } from "../../utils/notificar"
-import LibroForm from "../../components/libros/LibroForm"
-import Loading from "../../components/Loading"
-import MensajeError from "../../components/MensajeError"
+import { useApiLibros } from "../../../services/libros.service"
+import { useApiAutores } from "../../../services/autores.service"
+import { notificarError, notificarOk } from "../../../utils/notificar"
+import LibroForm from "../../../components/libros/LibroForm"
+import Loading from "../../../components/Loading"
+import MensajeError from "../../../components/MensajeError"
 
 export default function EditarLibro() {
     const navigate = useNavigate()
@@ -31,7 +31,7 @@ export default function EditarLibro() {
         try {
             await updateLibro(id, datos)
             notificarOk("Libro actualizado")
-            navigate("/libros/" + id)
+            navigate("/admin/libros")
         } catch (error) {
             notificarError("No se pudo guardar el libro", error)
         }
@@ -52,7 +52,7 @@ export default function EditarLibro() {
 
     return (
         <div className="mx-auto" style={{ maxWidth: "760px" }} >
-            <h1 className="h2 mb-3" >Editar libro</h1>
+            <h2 className="h4 mb-3" >Editar libro</h2>
             <LibroForm valoresIniciales={valoresIniciales} autores={autores} onSubmit={onSubmit} textoBoton="Guardar cambios" />
         </div>
     )

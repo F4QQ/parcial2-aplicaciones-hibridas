@@ -39,3 +39,15 @@ export async function cambiarRol(req, res) {
         res.status(500).json({ message: "No se pudo asignar el rol" })
     }
 }
+
+export async function deleteUsuario(req, res) {
+    try {
+        const id = req.params.id
+        if (id == req.usuario._id) return res.status(400).json({ message: "No puede eliminar su propio usuario" })
+        const user = await usuarioService.eliminarUsuario(id)
+        if (!user) return res.status(404).json({ message: "Usuario no encontrado" })
+        res.status(200).json(user)
+    } catch (error) {
+        res.status(500).json({ message: "No se pudo eliminar el usuario" })
+    }
+}

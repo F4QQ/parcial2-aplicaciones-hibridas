@@ -8,6 +8,13 @@ const ADMIN = {
     password: "Admin1234@"
 }
 
+const USUARIO = {
+    name: "Usuario",
+    username: "usuario",
+    email: "usuario@gmail.com",
+    password: "Usuario123@"
+}
+
 const AUTORES = [
     { nombre: "Jorge Luis Borges", nacionalidad: "Argentina", nacimiento: 1899, biografia: "Escritor, poeta y ensayista argentino, una de las figuras clave de la literatura en español del siglo XX." },
     { nombre: "Julio Cortázar", nacionalidad: "Argentina", nacimiento: 1914, biografia: "Escritor y traductor argentino, renovador del cuento y autor de novelas experimentales." },
@@ -34,6 +41,11 @@ try {
         console.log(`Usuario admin creado: ${ADMIN.email} / ${ADMIN.password}`)
     } else {
         console.log("El usuario admin ya existia")
+    }
+
+    if (!await db.collection("usuarios").findOne({ email: USUARIO.email })) {
+        await db.collection("usuarios").insertOne({ ...USUARIO, password: await bcrypt.hash(USUARIO.password, 10), rol: "user", creado: new Date() })
+        console.log(`Usuario comun creado: ${USUARIO.email} / ${USUARIO.password}`)
     }
 
     if (await db.collection("autores").countDocuments() == 0) {

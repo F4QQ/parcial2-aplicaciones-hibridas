@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router"
 import { useApiLibros } from "../../services/libros.service"
-import { useIsAdmin } from "../../context/session.context"
 import LibroItem from "../../components/libros/LibroItem"
 import LibroFiltros from "../../components/libros/LibroFiltros"
 import Paginacion from "../../components/Paginacion"
@@ -16,7 +14,6 @@ export default function Libros() {
     const [filtros, setFiltros] = useState({ titulo: "", genero: "", page: 1 })
 
     const { getLibros } = useApiLibros()
-    const isAdmin = useIsAdmin()
 
     useEffect(() => {
         getLibros({ ...filtros, limit: LIMITE })
@@ -46,7 +43,7 @@ export default function Libros() {
             contenido = libros.length == 0
                 ? <p className="text-secondary" >No se encontraron libros.</p>
                 : <div className="row g-3" >
-                    {libros.map(libro => <LibroItem key={libro._id} libro={libro} isAdmin={isAdmin} />)}
+                    {libros.map(libro => <LibroItem key={libro._id} libro={libro} />)}
                 </div>
             break
         default:
@@ -57,7 +54,6 @@ export default function Libros() {
         <div>
             <div className="d-flex justify-content-between align-items-center mb-3" >
                 <h1 className="h2 m-0" >Libros</h1>
-                {isAdmin && <Link className="btn btn-primary" to="/libros/nuevo" >+ Nuevo libro</Link>}
             </div>
             <LibroFiltros filtros={filtros} onFiltrar={handleFiltrar} />
             {contenido}

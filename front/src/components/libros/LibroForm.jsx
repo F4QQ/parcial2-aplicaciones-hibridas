@@ -51,7 +51,7 @@ export default function LibroForm({ valoresIniciales, autores, onSubmit, textoBo
                 <button className="btn btn-primary" type="submit" disabled={isSubmitting} >
                     {isSubmitting ? "Guardando..." : textoBoton}
                 </button>
-                <Link className="btn btn-outline-secondary" to="/libros" >Cancelar</Link>
+                <Link className="btn btn-outline-secondary" to="/admin/libros" >Cancelar</Link>
             </div>
         </form>
     )

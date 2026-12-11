@@ -1,11 +1,11 @@
 export async function call(uri, method = "GET", body = undefined) {
     const url = import.meta.env.VITE_API_URL
+    const token = JSON.parse(localStorage.getItem("usuario"))?.token
     const res = await fetch(url + uri, {
         method: method,
-        headers: {
-            "Content-type": "application/json",
-            authorization: "Bearer " + JSON.parse(localStorage.getItem("usuario"))?.token
-        },
+        headers: token
+            ? { "Content-type": "application/json", authorization: "Bearer " + token }
+            : { "Content-type": "application/json" },
         body: body ? JSON.stringify(body) : undefined
     })
 

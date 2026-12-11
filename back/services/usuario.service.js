@@ -64,3 +64,10 @@ export async function cambiarRol(id, rol) {
     if (matchedCount == 0) return null
     return await usuarios.findOne({ _id: new ObjectId(id) }, sinPassword)
 }
+
+export async function eliminarUsuario(id) {
+    const usuario = await usuarios.findOne({ _id: new ObjectId(id) }, sinPassword)
+    if (!usuario) return null
+    await usuarios.deleteOne({ _id: new ObjectId(id) })
+    return usuario
+}

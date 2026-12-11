@@ -8,9 +8,9 @@ const router = Router()
 
 const admin = [validateToken, validateRol(["admin"])]
 
-router.get("/api/autores", [validateToken], autorController.getAutores)
-router.get("/api/autores/:id", [validateToken, validateId], autorController.getAutorById)
-router.get("/api/autores/:id/libros", [validateToken, validateId], autorController.getLibrosDeAutor)
+router.get("/api/autores", autorController.getAutores)
+router.get("/api/autores/:id", [validateId], autorController.getAutorById)
+router.get("/api/autores/:id/libros", [validateId], autorController.getLibrosDeAutor)
 router.post("/api/autores", [...admin, autorValidate], autorController.saveAutor)
 router.put("/api/autores/:id", [...admin, validateId, autorValidate], autorController.replaceAutor)
 router.patch("/api/autores/:id", [...admin, validateId, autorPatchValidate], autorController.updateAutor)

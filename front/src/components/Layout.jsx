@@ -23,7 +23,7 @@ export default function Layout() {
                 <Outlet />
             </main>
             <footer className="bg-body-tertiary text-center text-secondary small py-3" >
-                Biblioteca · Parcial 2 · Aplicaciones Híbridas
+                Biblioteca · Final · Aplicaciones Híbridas
             </footer>
         </div>
     )

@@ -1,7 +1,8 @@
 import { useState } from "react"
 
-export default function UsuarioItem({ usuario, esYo, onAsignar }) {
+export default function UsuarioItem({ usuario, esYo, onAsignar, onEliminar }) {
     const [rol, setRol] = useState(usuario.rol ?? "user")
+    const [confirmando, setConfirmando] = useState(false)
 
     return (
         <tr>
@@ -29,6 +30,17 @@ export default function UsuarioItem({ usuario, esYo, onAsignar }) {
                         Asignar
                     </button>
                 </div>
+            </td>
+            <td className="text-nowrap" >
+                {esYo
+                    ? <span className="text-secondary small" >Sos vos</span>
+                    : confirmando
+                        ? <div className="d-flex gap-1" >
+                            <button className="btn btn-sm btn-danger" onClick={() => onEliminar(usuario)} >Confirmar</button>
+                            <button className="btn btn-sm btn-outline-secondary" onClick={() => setConfirmando(false)} >Cancelar</button>
+                        </div>
+                        : <button className="btn btn-sm btn-outline-danger" onClick={() => setConfirmando(true)} >Eliminar</button>
+                }
             </td>
         </tr>
     )

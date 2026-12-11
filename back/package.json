@@ -1,13 +1,16 @@
 {
   "name": "biblioteca-api",
   "version": "1.0.0",
-  "description": "API REST de la Biblioteca (Parcial 2 - Aplicaciones Híbridas)",
+  "description": "API REST de la Biblioteca (Final - Aplicaciones Híbridas)",
   "main": "main.js",
   "type": "module",
   "scripts": {
     "dev": "nodemon --exec \"node --env-file=.env\" main.js",
-    "start": "node --env-file=.env main.js",
+    "start": "node main.js",
     "seed": "node --env-file=.env seed.js"
+  },
+  "engines": {
+    "node": ">=20.6"
   },
   "keywords": [],
   "author": "",

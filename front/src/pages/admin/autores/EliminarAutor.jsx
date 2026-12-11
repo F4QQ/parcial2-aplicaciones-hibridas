@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router"
-import { useApiAutores } from "../../services/autores.service"
-import { notificarError, notificarOk } from "../../utils/notificar"
-import ConfirmarEliminar from "../../components/ConfirmarEliminar"
-import Loading from "../../components/Loading"
-import MensajeError from "../../components/MensajeError"
+import { useApiAutores } from "../../../services/autores.service"
+import { notificarError, notificarOk } from "../../../utils/notificar"
+import ConfirmarEliminar from "../../../components/ConfirmarEliminar"
+import Loading from "../../../components/Loading"
+import MensajeError from "../../../components/MensajeError"
 
 export default function EliminarAutor() {
     const { id } = useParams()
@@ -29,7 +29,7 @@ export default function EliminarAutor() {
         try {
             await deleteAutor(id)
             notificarOk("Autor eliminado")
-            navigate("/autores")
+            navigate("/admin/autores")
         } catch (error) {
             notificarError("No se pudo eliminar el autor", error)
             setEliminando(false)
@@ -40,7 +40,7 @@ export default function EliminarAutor() {
     if (estado == "ERROR") return <MensajeError message="Autor no encontrado" />
 
     return (
-        <ConfirmarEliminar titulo="Eliminar autor" onConfirm={handleEliminar} volver={`/autores/${id}`} eliminando={eliminando} >
+        <ConfirmarEliminar titulo="Eliminar autor" onConfirm={handleEliminar} volver="/admin/autores" eliminando={eliminando} >
             <p className="mb-1 fw-semibold" >{autor.nombre}</p>
             <p className="text-secondary mb-0" >{autor.nacionalidad} · {autor.nacimiento}</p>
             <p className="small text-secondary mt-2 mb-0" >Solo se puede eliminar un autor que no tenga libros cargados.</p>
